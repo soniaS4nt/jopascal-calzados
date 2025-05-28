@@ -7,6 +7,7 @@ import path from 'path'
 import { buildConfig } from 'payload'
 import { fileURLToPath } from 'url'
 import sharp from 'sharp'
+import { nodemailerAdapter } from '@payloadcms/email-nodemailer'
 
 import { Users } from './collections/Users'
 import { Media } from './collections/Media'
@@ -29,6 +30,19 @@ export default buildConfig({
   typescript: {
     outputFile: path.resolve(dirname, 'payload-types.ts'),
   },
+  email: nodemailerAdapter({
+    defaultFromAddress: process.env.SMTP_SERVER_USER || 'soniachaparro21@gmail.com',
+    defaultFromName: 'Jopascal Calzados',
+    transportOptions: {
+      host: 'smtp.gmail.com',
+      port: 587,
+      secure: false,
+      auth: {
+        user: process.env.SMTP_SERVER_USER,
+        pass: process.env.SMTP_SERVER_PASS,
+      },
+    },
+  }),
   db: mongooseAdapter({
     url: process.env.DATABASE_URI || '',
   }),
